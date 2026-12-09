@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50-Entry Review Workbench</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .review-shell { max-width: 1100px; margin: 0 auto; padding: 48px 24px 90px; }
+    .review-card { margin: 18px 0; padding: 22px; background: var(--surface); border: 1px solid var(--line); }
+    .review-card h2 { margin-bottom: 6px; font-size: 18px; }
+    .review-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0; }
+    .review-pair p { margin: 6px 0 0; }
+    .review-fields { display: grid; grid-template-columns: 180px 220px 1fr; gap: 14px; align-items: end; }
+    .review-fields label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .review-fields select, .review-fields textarea { min-height: 42px; padding: 9px 10px; border: 1px solid var(--line); background: #fff; }
+    .review-actions { display: flex; gap: 14px; align-items: center; margin-top: 20px; }
+    .review-progress { margin-left: auto; color: var(--muted); font-weight: 700; }
+    @media (max-width: 760px) {
+      .review-pair, .review-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">SCIO</span><span>Review Workbench</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Explorer</a>
+      <a href="pages/report.html">Learning Report</a>
+      <a href="pages/codebook.html">Codebook</a>
+      <a class="active" href="review.html">Review</a>
+    </nav>
+    <span></span>
+  </header>
+  <main class="review-shell">
+    <p class="eyebrow">HUMAN REVIEW</p>
+    <h1>50-entry verification workbench</h1>
+    <p class="lead">Check each entry against the official source, confirm whether the paired sentences correspond, assign the codebook category, and record any correction.</p>
+    <div class="notice">
+      <strong>Important</strong>
+      <p>Only mark an entry as human-checked after you have personally verified it. Progress is stored in this browser and can be exported as CSV or JSON.</p>
+    </div>
+    <div class="review-actions">
+      <button class="secondary-action" id="exportReviewCsv" type="button">Export review CSV</button>
+      <button class="text-action" id="exportReviewJson" type="button">Export review JSON</button>
+      <span class="review-progress" id="reviewProgress">0 / 50 checked</span>
+    </div>
+    <div id="reviewList"></div>
+  </main>
+  <script src="data/audit-data.js"></script>
+  <script src="assets/review.js"></script>
+</body>
+</html>

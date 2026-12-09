@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive bilingual corpus explorer for translation strategies in SCIO white papers, 2022-2026.">
+  <title>SCIO White-Paper Translation Strategies</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SCIO</span>
+      <span data-en="White-Paper Translation Strategies" data-zh="白皮書翻譯策略">White-Paper Translation Strategies</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="index.html" data-en="Explorer" data-zh="語料探索">Explorer</a>
+      <a href="pages/report.html" data-en="Learning Report" data-zh="學習報告">Learning Report</a>
+      <a href="pages/codebook.html" data-en="Codebook" data-zh="編碼簿">Codebook</a>
+      <a href="pages/ai-use.html" data-en="AI Use" data-zh="AI 使用聲明">AI Use</a>
+      <a href="review.html" data-en="Review" data-zh="核查">Review</a>
+    </nav>
+    <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language">繁體中文</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow" data-en="CORPUS EXPLORER · 2022–2026" data-zh="語料探索器 · 2022–2026">CORPUS EXPLORER · 2022–2026</p>
+        <h1 data-en="Translation strategies in SCIO white papers" data-zh="國新辦白皮書英譯中的翻譯策略">Translation strategies in SCIO white papers</h1>
+        <p class="lead" data-en="Explore 500 aligned Chinese-English sentence pairs through search, linked filters, and multiple views of the corpus." data-zh="透過搜尋、聯動篩選及多種語料視圖，探索 500 組中英對齊句對。">Explore 500 aligned Chinese-English sentence pairs through search, linked filters, and multiple views of the corpus.</p>
+      </div>
+      <aside class="status-note">
+        <strong data-en="Working corpus" data-zh="工作版語料">Working corpus</strong>
+        <span data-en="Category annotation and the required 50-entry manual audit remain pending." data-zh="分類標註及規定的 50 條人工核查仍待完成。">Category annotation and the required 50-entry manual audit remain pending.</span>
+      </aside>
+    </section>
+
+    <section class="metrics" aria-label="Corpus summary">
+      <article><span id="metricEntries">0</span><small data-en="entries" data-zh="條目">entries</small></article>
+      <article><span id="metricDocuments">0</span><small data-en="source white papers" data-zh="篇來源白皮書">source white papers</small></article>
+      <article><span id="metricChecked">0</span><small data-en="manually checked" data-zh="已人工核查">manually checked</small></article>
+      <article><span id="metricCategories">0</span><small data-en="coded categories" data-zh="已編碼類別">coded categories</small></article>
+    </section>
+
+    <section class="explorer-shell" aria-labelledby="explorerHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-en="SEARCH AND FILTER" data-zh="搜尋與篩選">SEARCH AND FILTER</p>
+          <h2 id="explorerHeading" data-en="Explore the corpus" data-zh="探索語料">Explore the corpus</h2>
+        </div>
+        <button class="secondary-action" id="resetFilters" type="button" data-en="Reset view" data-zh="重設視圖">Reset view</button>
+      </div>
+
+      <div class="controls">
+        <label class="search-field">
+          <span data-en="Keyword" data-zh="關鍵詞">Keyword</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="e.g. security, 安全, development" data-placeholder-en="e.g. security, 安全, development" data-placeholder-zh="例如：security、安全、development">
+        </label>
+        <label>
+          <span data-en="Category" data-zh="類別">Category</span>
+          <select id="categoryFilter"><option value="">All</option></select>
+        </label>
+        <label>
+          <span data-en="Year" data-zh="年份">Year</span>
+          <select id="yearFilter"><option value="">All</option></select>
+        </label>
+        <label>
+          <span data-en="Source document" data-zh="來源白皮書">Source document</span>
+          <select id="documentFilter"><option value="">All</option></select>
+        </label>
+        <label>
+          <span data-en="Human checked" data-zh="人工核查">Human checked</span>
+          <select id="checkedFilter">
+            <option value="" data-en="All" data-zh="全部">All</option>
+            <option value="yes" data-en="Yes" data-zh="是">Yes</option>
+            <option value="no" data-en="No" data-zh="否">No</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="result-line">
+        <span><strong id="resultCount">0</strong> <span data-en="matching entries" data-zh="條符合結果">matching entries</span></span>
+        <button class="text-action" id="exportCsv" type="button" data-en="Export filtered CSV" data-zh="匯出篩選結果 CSV">Export filtered CSV</button>
+      </div>
+
+      <div class="chart-grid">
+        <article class="panel panel-wide">
+          <h3 data-en="Strategy flow by document" data-zh="各白皮書的策略流向">Strategy flow by document</h3>
+          <p class="caption" data-en="Which translation categories occur across the source documents?" data-zh="不同來源白皮書中出現哪些翻譯類別？">Which translation categories occur across the source documents?</p>
+          <div class="chart" id="sankeyChart" role="img" aria-label="Sankey chart linking source documents to translation categories"></div>
+        </article>
+        <article class="panel">
+          <h3 data-en="Category and document hierarchy" data-zh="類別與篇目層級">Category and document hierarchy</h3>
+          <p class="caption" data-en="How are coded entries distributed across categories and documents?" data-zh="已編碼條目如何在類別與篇目之間分布？">How are coded entries distributed across categories and documents?</p>
+          <div class="chart" id="treemapChart" role="img" aria-label="Treemap of categories and source documents"></div>
+        </article>
+        <article class="panel">
+          <h3 data-en="Strategy by year" data-zh="各年度策略分布">Strategy by year</h3>
+          <p class="caption" data-en="How do coded translation categories vary by publication year?" data-zh="各發布年度的翻譯類別如何變化？">How do coded translation categories vary by publication year?</p>
+          <div class="chart" id="heatmapChart" role="img" aria-label="Heatmap of translation categories by year"></div>
+        </article>
+      </div>
+
+      <div class="chart-grid lower">
+        <article class="panel panel-wide">
+          <div class="panel-heading-row">
+            <div>
+              <h3 data-en="Bilingual keyword in context" data-zh="雙語關鍵詞語境">Bilingual keyword in context</h3>
+              <p class="caption" data-en="How does the selected term appear in Chinese and official English context?" data-zh="所選詞語在中文及官方英文語境中如何呈現？">How does the selected term appear in Chinese and official English context?</p>
+            </div>
+            <label class="range-field">
+              <span data-en="Context length" data-zh="語境長度">Context length</span>
+              <input id="contextRange" type="range" min="30" max="160" step="10" value="80">
+              <output id="contextOutput">80</output>
+            </label>
+          </div>
+          <div id="termCloud" class="term-cloud" aria-label="Clickable frequent terms"></div>
+          <div id="kwicResults" class="kwic-results"></div>
+        </article>
+      </div>
+
+      <article class="panel table-panel">
+        <h3 data-en="Corpus data" data-zh="語料數據">Corpus data</h3>
+        <p class="caption" data-en="Sort, inspect, and export the currently filtered entries." data-zh="排序、查看並匯出目前篩選的條目。">Sort, inspect, and export the currently filtered entries.</p>
+        <div class="table-wrap">
+          <table id="corpusTable">
+            <thead>
+              <tr>
+                <th data-key="id">ID</th>
+                <th data-key="year" data-en="Year" data-zh="年份">Year</th>
+                <th data-key="source_doc" data-en="Source document" data-zh="來源白皮書">Source document</th>
+                <th data-key="category" data-en="Category" data-zh="類別">Category</th>
+                <th data-key="source_text" data-en="Chinese source" data-zh="中文原文">Chinese source</th>
+                <th data-key="target_text" data-en="Official English" data-zh="官方英文">Official English</th>
+                <th data-key="human_checked" data-en="Checked" data-zh="已核查">Checked</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span data-en="Official Chinese-English materials from the State Council Information Office" data-zh="中國國務院新聞辦公室官方中英文材料">Official Chinese-English materials from the State Council Information Office</span>
+    <span>2022–2026</span>
+  </footer>
+
+  <script src="assets/vendor/echarts.min.js"></script>
+  <script src="data/corpus-data.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

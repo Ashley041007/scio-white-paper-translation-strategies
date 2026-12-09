@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Use Declaration | SCIO White-Paper Translation Strategies</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">SCIO</span><span data-en="White-Paper Translation Strategies" data-zh="白皮書翻譯策略">White-Paper Translation Strategies</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html" data-en="Explorer" data-zh="語料探索">Explorer</a>
+      <a href="report.html" data-en="Learning Report" data-zh="學習報告">Learning Report</a>
+      <a href="codebook.html" data-en="Codebook" data-zh="編碼簿">Codebook</a>
+      <a class="active" href="ai-use.html" data-en="AI Use" data-zh="AI 使用聲明">AI Use</a>
+    </nav>
+    <button class="language-switch" id="languageSwitch" type="button">繁體中文</button>
+  </header>
+  <main class="prose-page">
+    <p class="eyebrow">AI USE DECLARATION</p>
+    <h1 data-en="How AI supported this project" data-zh="AI 如何協助本項目">How AI supported this project</h1>
+    <p class="lead" data-en="This declaration records the practical division between automation and human judgement. It should be checked against the final tools and model versions used." data-zh="本聲明記錄自動化與人工判斷的實際分工。最終提交前應核對所用工具及模型版本。">This declaration records the practical division between automation and human judgement. It should be checked against the final tools and model versions used.</p>
+
+    <h2 data-en="Tools" data-zh="使用工具">Tools</h2>
+    <ul>
+      <li data-en="OpenAI Codex/ChatGPT: used for document extraction, data processing, code generation, drafting, and alignment checks. The exact underlying model and version should be confirmed before submission." data-zh="OpenAI Codex/ChatGPT：用於文件抽取、數據處理、程式生成、起草及對齊檢查。提交前應確認實際使用的底層模型及版本。">OpenAI Codex/ChatGPT: used for document extraction, data processing, code generation, drafting, and alignment checks. The exact underlying model and version should be confirmed before submission.</li>
+      <li data-en="ECharts: used as the charting library for the website." data-zh="ECharts：用作網站圖表庫。">ECharts: used as the charting library for the website.</li>
+    </ul>
+
+    <h2 data-en="Tasks supported by AI" data-zh="AI 協助的任務">Tasks supported by AI</h2>
+    <ul>
+      <li data-en="Extracting candidate sentences from official Chinese and English PDFs." data-zh="從官方中英文 PDF 抽取候選句子。">Extracting candidate sentences from official Chinese and English PDFs.</li>
+      <li data-en="Proposing bilingual sentence alignments and flagging low-confidence matches." data-zh="提出中英句對對齊方案，並標示低置信度匹配。">Proposing bilingual sentence alignments and flagging low-confidence matches.</li>
+      <li data-en="Drafting the website structure, visualisations, codebook text, report, and presentation." data-zh="起草網站結構、視覺化、編碼簿文本、報告及簡報。">Drafting the website structure, visualisations, codebook text, report, and presentation.</li>
+    </ul>
+
+    <h2 data-en="Human work and checks" data-zh="本人完成及核查的工作">Human work and checks</h2>
+    <ul>
+      <li data-en="Selecting the final white papers and confirming that the required excerpts may be used." data-zh="選擇最終白皮書，並確認所需節錄可以使用。">Selecting the final white papers and confirming that the required excerpts may be used.</li>
+      <li data-en="Randomly checking at least 50 entries against the official bilingual sources." data-zh="從官方中英來源隨機核查至少 50 條語料。">Randomly checking at least 50 entries against the official bilingual sources.</li>
+      <li data-en="Reviewing and finalising every codebook category and correcting the relevant entries." data-zh="審核並定稿每一個編碼類別，並修正相關條目。">Reviewing and finalising every codebook category and correcting the relevant entries.</li>
+    </ul>
+
+    <h2 data-en="Example prompts" data-zh="示例提示詞">Example prompts</h2>
+    <ol>
+      <li data-en="“Extract aligned Chinese-English candidate sentence pairs from these official documents, record each source section and URL, and flag uncertain alignments.”" data-zh="「從這些官方文件中抽取中英候選句對，記錄來源章節和網址，並標示不確定的對齊。」">“Extract aligned Chinese-English candidate sentence pairs from these official documents, record each source section and URL, and flag uncertain alignments.”</li>
+      <li data-en="“Build a static corpus explorer with linked search, filters, KWIC, treemap, heatmap, and a shareable URL state.”" data-zh="「建立靜態語料探索器，包含聯動搜尋、篩選、KWIC、樹狀圖、熱力圖及可分享的 URL 狀態。」">“Build a static corpus explorer with linked search, filters, KWIC, treemap, heatmap, and a shareable URL state.”</li>
+    </ol>
+
+    <h2 data-en="What AI got wrong" data-zh="AI 出現的錯誤">What AI got wrong</h2>
+    <p data-en="Early automatic alignment sometimes matched sentences from different positions because Chinese and English sentence boundaries differed. The issue was identified through sample review, and the workflow was revised to check translation similarity and flag low-confidence pairs for human review." data-zh="早期的自動對齊曾因中英文句子邊界不同而錯配不同位置的句子。透過樣本審核發現問題後，流程改為檢查翻譯相似度，並標示低置信度句對供人工複核。">Early automatic alignment sometimes matched sentences from different positions because Chinese and English sentence boundaries differed. The issue was identified through sample review, and the workflow was revised to check translation similarity and flag low-confidence pairs for human review.</p>
+  </main>
+  <footer><span>SCIO White Papers · 2022–2026</span><span data-en="AI Use Declaration" data-zh="AI 使用聲明">AI Use Declaration</span></footer>
+  <script src="../assets/common.js"></script>
+</body>
+</html>
