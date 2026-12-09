@@ -8,12 +8,18 @@ const state = {
 };
 
 const CATEGORY_LABELS = {
-  literal_translation: { en: "Literal translation", zh: "直譯" },
-  free_translation: { en: "Free translation", zh: "意譯" },
-  cultural_substitution: { en: "Cultural substitution", zh: "文化替換" },
-  omission: { en: "Omission", zh: "省略" },
-  unclassified: { en: "Unclassified", zh: "未分類" },
+  literal_translation: { en: "Literal translation", zh: "直譯", shortEn: "Literal", shortZh: "直譯" },
+  free_translation: { en: "Free translation", zh: "意譯", shortEn: "Free", shortZh: "意譯" },
+  cultural_substitution: { en: "Cultural substitution", zh: "文化替換", shortEn: "Cultural", shortZh: "文化" },
+  omission: { en: "Omission", zh: "省略", shortEn: "Omission", shortZh: "省略" },
+  unclassified: { en: "Unclassified", zh: "未分類", shortEn: "Unclassified", shortZh: "未分類" },
 };
+const CODEBOOK_CATEGORIES = [
+  "literal_translation",
+  "free_translation",
+  "cultural_substitution",
+  "omission",
+];
 
 const ui = {
   all: { en: "All", zh: "全部" },
@@ -35,6 +41,11 @@ function categoryKey(entry) {
 
 function categoryName(key) {
   return localize(CATEGORY_LABELS[key] || CATEGORY_LABELS.unclassified);
+}
+
+function categoryShort(key) {
+  const labels = CATEGORY_LABELS[key] || CATEGORY_LABELS.unclassified;
+  return language() === "zh" ? labels.shortZh : labels.shortEn;
 }
 
 function escapeHtml(value) {
@@ -86,7 +97,9 @@ function writeUrlState() {
 }
 
 function initializeOptions() {
-  const categories = [...new Set(state.entries.map(categoryKey))].sort((a, b) => categoryName(a).localeCompare(categoryName(b)));
+  const presentCategories = new Set(state.entries.map(categoryKey));
+  const categories = [...new Set([...CODEBOOK_CATEGORIES, ...presentCategories])]
+    .sort((a, b) => categoryName(a).localeCompare(categoryName(b)));
   const years = [...new Set(state.entries.map((entry) => entry.year))].sort();
   const documents = [...new Map(state.entries.map((entry) => [entry.source_doc, entry.source_doc])).entries()]
     .sort((a, b) => a[0].localeCompare(b[0]));
@@ -145,7 +158,7 @@ function renderMetrics() {
   document.getElementById("metricEntries").textContent = state.filtered.length;
   document.getElementById("metricDocuments").textContent = new Set(state.filtered.map((entry) => entry.source_doc)).size;
   document.getElementById("metricChecked").textContent = state.filtered.filter((entry) => entry.human_checked === "yes").length;
-  document.getElementById("metricCategories").textContent = new Set(state.filtered.map(categoryKey).filter((key) => key !== "unclassified")).size;
+  document.getElementById("metricCategories").textContent = CODEBOOK_CATEGORIES.length;
   document.getElementById("resultCount").textContent = state.filtered.length;
 }
 
@@ -185,12 +198,12 @@ function renderSankey() {
   const categories = [...categoryCounts.keys()].sort((a, b) => categoryName(a).localeCompare(categoryName(b)));
   const nodes = [
     ...docs.map((doc) => ({ name: doc, itemStyle: { color: "#667b82" } })),
-    ...categories.map((key) => ({ name: categoryName(key) })),
+    ...categories.map((key) => ({ name: categoryShort(key) })),
   ];
   const linksMap = new Map();
   state.filtered.forEach((entry) => {
     const source = entry.source_doc;
-    const target = categoryName(categoryKey(entry));
+    const target = categoryShort(categoryKey(entry));
     const key = `${source}\u0000${target}`;
     linksMap.set(key, (linksMap.get(key) || 0) + 1);
   });
@@ -204,12 +217,12 @@ function renderSankey() {
     series: [{
       type: "sankey",
       left: 10,
-      right: 10,
+      right: 74,
       top: 12,
       bottom: 12,
       nodeGap: 12,
       nodeWidth: 12,
-      label: { color: theme.ink, fontFamily: theme.font, fontSize: 11, overflow: "truncate", width: 150 },
+      label: { color: theme.ink, fontFamily: theme.font, fontSize: 11, overflow: "truncate", width: 130 },
       lineStyle: { color: "gradient", opacity: 0.22, curveness: 0.45 },
       data: nodes,
       links,
@@ -219,7 +232,7 @@ function renderSankey() {
   chart.off("click");
   chart.on("click", (params) => {
     if (params.dataType === "edge") return;
-    const category = categories.find((key) => categoryName(key) === params.name);
+    const category = categories.find((key) => categoryShort(key) === params.name);
     if (category) {
       document.getElementById("categoryFilter").value = category;
       applyFilters();
@@ -241,7 +254,7 @@ function renderTreemap() {
     docs.set(entry.source_doc, (docs.get(entry.source_doc) || 0) + 1);
   });
   const data = [...hierarchy.entries()].map(([key, docs], index) => ({
-    name: categoryName(key),
+    name: categoryShort(key),
     value: [...docs.values()].reduce((sum, value) => sum + value, 0),
     itemStyle: { color: theme.palette[index % theme.palette.length] },
     children: [...docs.entries()].map(([name, value]) => ({
@@ -271,7 +284,7 @@ function renderTreemap() {
   }, true);
   chart.off("click");
   chart.on("click", (params) => {
-    const category = [...hierarchy.keys()].find((key) => categoryName(key) === params.name);
+    const category = [...hierarchy.keys()].find((key) => categoryShort(key) === params.name);
     if (category) {
       document.getElementById("categoryFilter").value = category;
       applyFilters();
@@ -283,7 +296,7 @@ function renderHeatmap() {
   const chart = initChart("heatmapChart");
   const theme = chartTheme();
   const years = [...new Set(state.entries.map((entry) => entry.year))].sort();
-  const categories = [...new Set(state.entries.map(categoryKey))];
+  const categories = [...CODEBOOK_CATEGORIES];
   const counts = new Map();
   state.filtered.forEach((entry) => {
     const key = `${entry.year}\u0000${categoryKey(entry)}`;
@@ -300,11 +313,11 @@ function renderHeatmap() {
     tooltip: {
       formatter: ({ value }) => `${categoryName(categories[value[0]])}<br>${years[value[1]]}: ${value[2]}`,
     },
-    grid: { left: 56, right: 16, top: 12, bottom: 68 },
+    grid: { left: 56, right: 24, top: 12, bottom: 82 },
     xAxis: {
       type: "category",
-      data: categories.map(categoryName),
-      axisLabel: { color: theme.muted, fontFamily: theme.font, interval: 0, rotate: 25 },
+      data: categories.map(categoryShort),
+      axisLabel: { color: theme.muted, fontFamily: theme.font, interval: 0, rotate: 0, width: 110, overflow: "break", lineHeight: 14 },
       axisLine: { lineStyle: { color: theme.line } },
     },
     yAxis: {
@@ -319,7 +332,7 @@ function renderHeatmap() {
       calculable: true,
       orient: "horizontal",
       left: "center",
-      bottom: 4,
+      bottom: 8,
       inRange: { color: ["#f2eadb", "#c59c56", "#a04e40"] },
       textStyle: { color: theme.muted },
     },

@@ -30,4 +30,6 @@ Open `http://localhost:8000/`.
 
 ## Data status
 
-`data/corpus.json` currently contains a 500-entry working corpus. Category labels and the 50-entry manual audit must be completed before the site is treated as the final submission.
+`data/corpus.json` contains 500 categorised entries. Fifty entries were manually
+checked against official sources and the remaining 450 have AI-assisted labels.
+Users should still review flagged low-confidence alignments when revising the site.
