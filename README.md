@@ -1,35 +1,43 @@
 # SCIO White-Paper Translation Strategies
 
-Static website for a bilingual corpus explorer and learning report covering official Chinese-English SCIO white papers from 2022 to 2026.
+Final static website for the 2026R1 Translation Technology in the Age of AI
+individual project.
 
-## Local preview
+## Project scope
 
-You can open `index.html` directly in a browser. The corpus is embedded in
-`data/corpus-data.js`, so the page does not depend on a local web server.
+- Official Chinese-English SCIO white papers, 2022-2026
+- 500 sentence pairs from ten source documents
+- Four-category codebook: literal translation, free translation, cultural
+  substitution and omission
+- Fifty manually verified entries, ten per year
+- The 2025 sources contain only the downloaded preface portions; this limitation
+  is disclosed in the Learning Report
 
-Open `review.html` directly to complete the 50-entry human-review checklist.
-Progress is saved in the browser, and the completed review can be exported as
-CSV or JSON.
+## Website features
 
-For a server-based preview, run this from the `site` directory:
-
-```powershell
-python -m http.server 8000
-```
-
-Open `http://localhost:8000/`.
+- Keyword search
+- Filters for category, year, source document and human-checked status
+- Linked Sankey, treemap and heatmap visualizations
+- Bilingual KWIC viewer with adjustable context
+- Sortable data grid and filtered CSV export
+- Search and filter state stored in the URL
+- English and Traditional Chinese interface
+- Learning Report, Codebook and AI Use Declaration
 
 ## GitHub Pages
 
-1. Create a public GitHub repository.
-2. Upload all files from this `site` directory.
-3. Ensure `index.html` is at the repository root.
-4. Open **Settings > Pages**.
-5. Select the `main` branch and the root folder.
-6. Submit the public repository URL and the GitHub Pages URL.
+Upload the complete contents of this folder to the root of a public GitHub
+repository. Keep `index.html` at the repository root. In repository settings,
+publish from the `main` branch and `/ (root)` folder.
 
-## Data status
+## Data files
 
-`data/corpus.json` contains 500 categorised entries. Fifty entries were manually
-checked against official sources and the remaining 450 have AI-assisted labels.
-Users should still review flagged low-confidence alignments when revising the site.
+- `data/corpus.json` and `data/corpus-data.js`: website corpus
+- `data/corpus_500.csv`: spreadsheet-compatible corpus
+- `data/audit_50_completed.csv`: completed 50-entry human audit
+- `data/documents_manifest.csv`: source-document manifest
+- `data/sampling_report.md`: sampling and quality-control report
+- `data/low_confidence_review.csv`: remaining non-audited alignments below the
+  confidence threshold
+
+Prepared by 车晓宇.

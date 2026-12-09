@@ -288,6 +288,12 @@ function renderTreemap() {
     if (category) {
       document.getElementById("categoryFilter").value = category;
       applyFilters();
+      return;
+    }
+    const documents = [...new Set(state.entries.map((entry) => entry.source_doc))];
+    if (documents.includes(params.name)) {
+      document.getElementById("documentFilter").value = params.name;
+      applyFilters();
     }
   });
 }
@@ -423,7 +429,7 @@ function renderTable() {
   const body = document.querySelector("#corpusTable tbody");
   const rows = sortEntries(state.filtered);
   if (!rows.length) {
-    body.innerHTML = `<tr><td colspan="7" class="empty">${language() === "zh" ? "沒有符合的語料。" : "No entries match the current filters."}</td></tr>`;
+    body.innerHTML = `<tr><td colspan="8" class="empty">${language() === "zh" ? "沒有符合的語料。" : "No entries match the current filters."}</td></tr>`;
     return;
   }
   body.innerHTML = rows.map((entry) => `<tr>
@@ -433,6 +439,7 @@ function renderTable() {
     <td>${escapeHtml(categoryName(categoryKey(entry)))}</td>
     <td>${escapeHtml(entry.source_text)}</td>
     <td>${escapeHtml(entry.target_text)}</td>
+    <td>${entry.source_url_en || entry.source_url_zh ? `<a href="${escapeHtml(entry.source_url_en || entry.source_url_zh)}" target="_blank" rel="noopener">Open source</a>` : "—"}</td>
     <td>${escapeHtml(entry.human_checked)}</td>
   </tr>`).join("");
 }
